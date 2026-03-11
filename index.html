@@ -1,0 +1,2391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Connect</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text y='.9em' font-size='80' x='10'>🎓</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ════════════════════════════════════════════
+   RESET & ROOT
+════════════════════════════════════════════ */
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --black: #080810;
+        --dark: #0d0d1a;
+        --dark-2: #12121f;
+        --dark-3: #181828;
+        --card: #1a1a2e;
+        --card-2: #1f1f35;
+        --border: rgba(255, 255, 255, 0.07);
+        --border-2: rgba(255, 255, 255, 0.12);
+        --text: #f4f4fa;
+        --text-2: #9090b8;
+        --text-3: #4a4a6a;
+        --gold: #f5c842;
+        --gold-2: #ffd770;
+        --green: #22c55e;
+        --red: #ef4444;
+        --blue: #3b82f6;
+        --surface: rgba(255, 255, 255, 0.04);
+        --surface-2: rgba(255, 255, 255, 0.08);
+        --radius: 14px;
+        --radius-sm: 8px;
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+        --font-mono: "DM Mono", monospace;
+        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        font-family: var(--font-body);
+        background: var(--black);
+        color: var(--text);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--black);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(245, 200, 66, 0.3);
+        border-radius: 99px;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-family: inherit;
+      }
+
+      /* ════════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════════ */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 0 40px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        transition: var(--transition);
+      }
+      .navbar.scrolled {
+        background: rgba(8, 8, 16, 0.92);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: var(--text);
+        flex-shrink: 0;
+      }
+      .nav-logo span {
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+        margin-left: auto;
+      }
+      .nav-link {
+        padding: 7px 16px;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-2);
+        transition: var(--transition);
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--text);
+        background: var(--surface-2);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: 20px;
+      }
+      .btn-create {
+        padding: 9px 20px;
+        border-radius: 99px;
+        background: var(--gold);
+        color: var(--black);
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 700;
+        transition: var(--transition);
+        white-space: nowrap;
+        box-shadow: 0 0 24px rgba(245, 200, 66, 0.25);
+      }
+      .btn-create:hover {
+        background: var(--gold-2);
+        transform: translateY(-1px);
+        box-shadow: 0 0 32px rgba(245, 200, 66, 0.4);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        width: 28px;
+        padding: 4px;
+      }
+      .hamburger span {
+        height: 2px;
+        background: var(--text);
+        border-radius: 99px;
+        transition: var(--transition);
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: rgba(8, 8, 16, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 20px 40px 28px;
+        border-bottom: 1px solid var(--border);
+        z-index: 99;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu .nav-link {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+      }
+
+      /* ════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════ */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      /* Hero full-bleed image behind everything */
+      .hero-img-bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1800&q=80")
+          center/cover no-repeat;
+        filter: brightness(0.22) saturate(0.6);
+        z-index: 0;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(8, 8, 16, 0.85) 0%,
+          rgba(8, 8, 16, 0.4) 50%,
+          rgba(8, 8, 16, 0.75) 100%
+        );
+        z-index: 1;
+      }
+      .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .orb-1 {
+        width: 500px;
+        height: 500px;
+        background: rgba(245, 200, 66, 0.08);
+        top: -100px;
+        left: -100px;
+      }
+      .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: rgba(59, 130, 246, 0.07);
+        top: 20%;
+        right: -100px;
+      }
+      .orb-3 {
+        width: 300px;
+        height: 300px;
+        background: rgba(34, 197, 94, 0.05);
+        bottom: 10%;
+        left: 30%;
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 120px 40px 60px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        padding-left: max(40px, calc((100vw - 1280px) / 2 + 40px));
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        opacity: 0;
+        animation: fadeUp 0.7s ease forwards;
+      }
+      .fade-in:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .fade-in:nth-child(2) {
+        animation-delay: 0.25s;
+      }
+      .fade-in:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      .fade-in:nth-child(4) {
+        animation-delay: 0.55s;
+      }
+      .fade-in:nth-child(5) {
+        animation-delay: 0.7s;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        border-radius: 99px;
+        border: 1px solid rgba(245, 200, 66, 0.3);
+        background: rgba(245, 200, 66, 0.08);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 24px;
+        width: fit-content;
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        margin-bottom: 20px;
+        color: var(--text);
+      }
+      .hero-title em {
+        color: var(--gold);
+        font-style: normal;
+      }
+      .hero-subtitle {
+        font-size: 1.05rem;
+        color: var(--text-2);
+        line-height: 1.7;
+        margin-bottom: 36px;
+        max-width: 520px;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+      .btn-primary {
+        padding: 13px 28px;
+        border-radius: 99px;
+        background: var(--gold);
+        color: var(--black);
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: var(--transition);
+        box-shadow: 0 0 28px rgba(245, 200, 66, 0.3);
+      }
+      .btn-primary:hover {
+        background: var(--gold-2);
+        transform: translateY(-2px);
+        box-shadow: 0 0 40px rgba(245, 200, 66, 0.5);
+      }
+      .btn-ghost {
+        padding: 12px 28px;
+        border-radius: 99px;
+        border: 1px solid var(--border-2);
+        color: var(--text);
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(245, 200, 66, 0.06);
+      }
+      .hero-stats {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .stat-number {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        color: var(--text-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .stat-divider {
+        width: 1px;
+        height: 36px;
+        background: var(--border-2);
+      }
+
+      /* ── HERO PHOTO STRIP ── */
+      .hero-photo-strip {
+        position: relative;
+        z-index: 2;
+        padding: 0 40px 56px;
+        padding-left: max(40px, calc((100vw - 1280px) / 2 + 40px));
+        padding-right: max(40px, calc((100vw - 1280px) / 2 + 40px));
+      }
+      .photo-strip-label {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        margin-bottom: 14px;
+      }
+      .photo-strip {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        cursor: grab;
+        user-select: none;
+      }
+      .photo-strip::-webkit-scrollbar {
+        display: none;
+      }
+      .photo-strip.dragging {
+        cursor: grabbing;
+      }
+      .strip-photo {
+        flex-shrink: 0;
+        width: 160px;
+        height: 110px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition: var(--transition);
+        border: 2px solid transparent;
+      }
+      .strip-photo:hover {
+        transform: scale(1.04);
+        border-color: var(--gold);
+      }
+      .strip-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+      .strip-photo:hover img {
+        transform: scale(1.05);
+      }
+      .strip-photo-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+        opacity: 0;
+        transition: var(--transition);
+      }
+      .strip-photo:hover .strip-photo-overlay {
+        opacity: 1;
+      }
+
+      /* ════════════════════════════════════════════
+   GALLERY LIGHTBOX
+════════════════════════════════════════════ */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox-inner {
+        position: relative;
+        max-width: 900px;
+        width: 100%;
+      }
+      .lightbox-img {
+        width: 100%;
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: var(--radius);
+      }
+      .lightbox-close {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        font-size: 1.4rem;
+        color: var(--text-2);
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--surface-2);
+        transition: var(--transition);
+      }
+      .lightbox-close:hover {
+        color: var(--text);
+        background: var(--surface);
+      }
+      .lightbox-caption {
+        text-align: center;
+        margin-top: 14px;
+        font-size: 0.82rem;
+        color: var(--text-2);
+      }
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.6);
+        color: var(--text);
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        border: 1px solid var(--border-2);
+      }
+      .lightbox-nav:hover {
+        background: var(--gold);
+        color: var(--black);
+      }
+      .lightbox-prev {
+        left: -56px;
+      }
+      .lightbox-next {
+        right: -56px;
+      }
+
+      /* ════════════════════════════════════════════
+   SECTIONS
+════════════════════════════════════════════ */
+      .section {
+        padding: 80px 40px;
+      }
+      .section-dark {
+        background: var(--dark);
+      }
+      .section-muted {
+        background: var(--dark-2);
+      }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+      .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .section-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text);
+      }
+
+      /* ════════════════════════════════════════════
+   FILTERS
+════════════════════════════════════════════ */
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 36px;
+      }
+      .filter-btn {
+        padding: 8px 18px;
+        border-radius: 99px;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--text-2);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        transition: var(--transition);
+      }
+      .filter-btn:hover {
+        color: var(--text);
+        border-color: var(--border-2);
+      }
+      .filter-btn.active {
+        background: var(--gold);
+        color: var(--black);
+        border-color: var(--gold);
+        font-weight: 700;
+        box-shadow: 0 0 18px rgba(245, 200, 66, 0.3);
+      }
+
+      /* ════════════════════════════════════════════
+   POST CARDS
+════════════════════════════════════════════ */
+      .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+      }
+      .post-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .post-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-2);
+        box-shadow: var(--shadow);
+      }
+      /* Post card with image — image takes top half */
+      .post-card.has-image .post-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        transition: var(--transition);
+      }
+      .post-card.has-image:hover .post-img {
+        transform: scale(1.02);
+      }
+      .post-card-inner {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .post-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .post-category {
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .cat-study-tips {
+        background: rgba(59, 130, 246, 0.15);
+        color: #7ab3ff;
+      }
+      .cat-student-life {
+        background: rgba(34, 197, 94, 0.15);
+        color: #6ee7b7;
+      }
+      .cat-campus-events {
+        background: rgba(245, 200, 66, 0.15);
+        color: var(--gold);
+      }
+      .cat-opportunities {
+        background: rgba(239, 68, 68, 0.15);
+        color: #fca5a5;
+      }
+      .post-date {
+        font-size: 0.72rem;
+        color: var(--text-3);
+      }
+      .post-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .post-excerpt {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        line-height: 1.65;
+        flex: 1;
+        margin-bottom: 16px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .post-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+        margin-top: auto;
+      }
+      .post-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .author-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--border-2);
+        background: var(--dark-3);
+        flex-shrink: 0;
+      }
+      .author-name {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text-2);
+      }
+      .post-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 99px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--text-3);
+        background: var(--surface);
+        border: 1px solid transparent;
+        transition: var(--transition);
+      }
+      .action-btn:hover {
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .action-btn.liked {
+        color: #ff6b6b;
+      }
+      .action-btn.bookmarked {
+        color: var(--gold);
+      }
+
+      /* ════════════════════════════════════════════
+   EVENTS
+════════════════════════════════════════════ */
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
+      }
+      .event-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+      .event-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-2);
+        box-shadow: var(--shadow);
+      }
+      .event-img-wrap {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+      }
+      .event-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+      .event-card:hover .event-img {
+        transform: scale(1.05);
+      }
+      .event-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 10, 20, 0.85),
+          transparent 50%
+        );
+      }
+      .event-date-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: var(--gold);
+        color: var(--black);
+        border-radius: 8px;
+        padding: 8px 12px;
+        text-align: center;
+        font-family: var(--font-display);
+        font-weight: 800;
+        line-height: 1;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      }
+      .event-date-day {
+        font-size: 1.4rem;
+      }
+      .event-date-month {
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+      .event-tag {
+        position: absolute;
+        bottom: 14px;
+        right: 14px;
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: var(--text);
+        backdrop-filter: blur(8px);
+      }
+      .event-body {
+        padding: 18px 20px;
+      }
+      .event-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+        letter-spacing: -0.01em;
+      }
+      .event-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .event-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.75rem;
+        color: var(--text-2);
+      }
+
+      /* ════════════════════════════════════════════
+   STUDY TIPS
+════════════════════════════════════════════ */
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .tip-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: var(--transition);
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .tip-card.visible {
+        animation: fadeUp 0.5s ease forwards;
+      }
+      .tip-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-2);
+        box-shadow: var(--shadow);
+      }
+      .tip-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        transition: var(--transition);
+        display: block;
+      }
+      .tip-card:hover .tip-img {
+        transform: scale(1.04);
+      }
+      .tip-body {
+        padding: 20px;
+      }
+      .tip-number {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: rgba(245, 200, 66, 0.12);
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.06em;
+      }
+      .tip-title {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .tip-text {
+        font-size: 0.8rem;
+        color: var(--text-2);
+        line-height: 1.65;
+      }
+
+      /* ════════════════════════════════════════════
+   CAMPUS PHOTO GALLERY (full section)
+════════════════════════════════════════════ */
+      .gallery-section {
+        background: var(--dark-3);
+        padding: 80px 40px;
+      }
+      .gallery-masonry {
+        columns: 4;
+        gap: 12px;
+        column-fill: balance;
+      }
+      .gallery-item {
+        break-inside: avoid;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        border: 1px solid var(--border);
+        transition: var(--transition);
+      }
+      .gallery-item:hover {
+        transform: scale(1.02);
+        border-color: var(--gold);
+      }
+      .gallery-item img {
+        width: 100%;
+        display: block;
+        transition: var(--transition);
+      }
+      .gallery-item:hover img {
+        filter: brightness(0.85);
+      }
+      .gallery-item-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+      .gallery-item:hover .gallery-item-overlay {
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .gallery-zoom-icon {
+        opacity: 0;
+        transform: scale(0.6);
+        transition: var(--transition);
+        color: white;
+        font-size: 1.4rem;
+      }
+      .gallery-item:hover .gallery-zoom-icon {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* ════════════════════════════════════════════
+   BOOKMARKS
+════════════════════════════════════════════ */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .empty-icon {
+        font-size: 2.5rem;
+        margin-bottom: 14px;
+        opacity: 0.3;
+      }
+      .empty-state p {
+        color: var(--text-3);
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+      }
+
+      /* ════════════════════════════════════════════
+   MODAL
+════════════════════════════════════════════ */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 150;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--dark-2);
+        border: 1px solid var(--border-2);
+        border-radius: var(--radius);
+        padding: 32px;
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-lg);
+        animation: fadeUp 0.25s ease;
+      }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .modal-header h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--surface);
+        color: var(--text-2);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+      .modal-close:hover {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+      .form-group {
+        margin-bottom: 18px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-2);
+        margin-bottom: 7px;
+        letter-spacing: 0.04em;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        background: var(--dark-3);
+        border: 1px solid var(--border-2);
+        border-radius: var(--radius-sm);
+        padding: 11px 14px;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        outline: none;
+        transition: var(--transition);
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--gold);
+      }
+      .form-group select option {
+        background: var(--dark-2);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+        line-height: 1.6;
+      }
+
+      /* Image upload field */
+      .img-upload-area {
+        border: 2px dashed var(--border-2);
+        border-radius: var(--radius-sm);
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .img-upload-area:hover {
+        border-color: var(--gold);
+        background: rgba(245, 200, 66, 0.04);
+      }
+      .img-upload-area input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+      .img-upload-icon {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+        opacity: 0.4;
+      }
+      .img-upload-text {
+        font-size: 0.78rem;
+        color: var(--text-3);
+      }
+      .img-upload-text span {
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .img-preview {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+        margin-top: 12px;
+        display: none;
+      }
+      .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+
+      /* ════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════ */
+      .footer {
+        background: var(--dark);
+        border-top: 1px solid var(--border);
+        padding: 48px 40px 28px;
+      }
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 32px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .footer-brand p {
+        font-size: 0.82rem;
+        color: var(--text-3);
+        margin-top: 10px;
+        max-width: 260px;
+        line-height: 1.6;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        transition: var(--transition);
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .footer-bottom {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 0.75rem;
+        color: var(--text-3);
+        text-align: center;
+      }
+
+      /* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 300;
+        background: var(--card-2);
+        border: 1px solid var(--border-2);
+        border-radius: 99px;
+        padding: 10px 22px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--text);
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.25s ease;
+        pointer-events: none;
+        box-shadow: var(--shadow);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+      @media (max-width: 900px) {
+        .gallery-masonry {
+          columns: 2;
+        }
+        .hero-content {
+          padding-left: 40px;
+          max-width: 100%;
+        }
+        .lightbox-prev {
+          left: -10px;
+        }
+        .lightbox-next {
+          right: -10px;
+        }
+      }
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 0 20px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-content {
+          padding: 100px 20px 48px;
+        }
+        .hero-photo-strip {
+          padding: 0 20px 40px;
+        }
+        .section {
+          padding: 60px 20px;
+        }
+        .gallery-section {
+          padding: 60px 20px;
+        }
+        .posts-grid,
+        .events-grid,
+        .tips-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-masonry {
+          columns: 2;
+        }
+        .footer {
+          padding: 40px 20px 24px;
+        }
+        .footer-inner {
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 480px) {
+        .gallery-masonry {
+          columns: 1;
+        }
+        .stat-number {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══════════════ NAVBAR ══════════════ -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">Campus<span>Connect</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#feed" class="nav-link" data-section="feed">Feed</a></li>
+          <li>
+            <a href="#events" class="nav-link" data-section="events">Events</a>
+          </li>
+          <li>
+            <a href="#gallery" class="nav-link" data-section="gallery"
+              >Gallery</a
+            >
+          </li>
+          <li>
+            <a href="#tips" class="nav-link" data-section="tips">Study Tips</a>
+          </li>
+          <li>
+            <a href="#bookmarks" class="nav-link" data-section="bookmarks"
+              >Saved</a
+            >
+          </li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn-create" id="openCreateModal">+ New Post</button>
+          <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#feed" class="nav-link" data-section="feed">Feed</a>
+      <a href="#events" class="nav-link" data-section="events">Events</a>
+      <a href="#gallery" class="nav-link" data-section="gallery">Gallery</a>
+      <a href="#tips" class="nav-link" data-section="tips">Study Tips</a>
+      <a href="#bookmarks" class="nav-link" data-section="bookmarks">Saved</a>
+      <button
+        class="btn-create"
+        id="openCreateModalMobile"
+        style="margin-top: 8px; width: fit-content"
+      >
+        + New Post
+      </button>
+    </div>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-img-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-orb orb-3"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge fade-in">✦ Student Community Platform</div>
+        <h1 class="hero-title fade-in">
+          Where campus life<br /><em>comes alive.</em>
+        </h1>
+        <p class="hero-subtitle fade-in">
+          Discover study tips, share your experiences, find opportunities, and
+          connect with students across your campus.
+        </p>
+        <div class="hero-actions fade-in">
+          <a href="#feed" class="btn-primary">Explore Feed</a>
+          <button class="btn-ghost" id="heroCreateBtn">Share Your Story</button>
+        </div>
+        <div class="hero-stats fade-in">
+          <div class="stat">
+            <span class="stat-number" id="statPosts">0</span>
+            <span class="stat-label">Posts</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">8</span>
+            <span class="stat-label">Events</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Categories</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO PHOTO STRIP — draggable carousel -->
+      <div class="hero-photo-strip">
+        <p class="photo-strip-label">Campus Life · Moments · Events</p>
+        <div class="photo-strip" id="photoStrip">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FEED ══════════════ -->
+    <section class="section" id="feed">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Community Feed</p>
+            <h2 class="section-title">What students are sharing</h2>
+          </div>
+          <button class="btn-create" id="openCreateModal2">+ Post</button>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">All Posts</button>
+          <button class="filter-btn" data-filter="Study Tips">
+            Study Tips
+          </button>
+          <button class="filter-btn" data-filter="Student Life">
+            Student Life
+          </button>
+          <button class="filter-btn" data-filter="Campus Events">
+            Campus Events
+          </button>
+          <button class="filter-btn" data-filter="Opportunities">
+            Opportunities
+          </button>
+        </div>
+        <div class="posts-grid" id="postsGrid"></div>
+        <div class="empty-state" id="emptyState" style="display: none">
+          <div class="empty-icon">◎</div>
+          <p>No posts in this category yet.</p>
+          <button class="btn-primary" id="emptyCreateBtn">
+            Be the first to post
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ EVENTS ══════════════ -->
+    <section class="section section-dark" id="events">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Upcoming</p>
+            <h2 class="section-title">Campus Events</h2>
+          </div>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ GALLERY ══════════════ -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Photo Gallery</p>
+            <h2 class="section-title">Campus in pictures</h2>
+          </div>
+        </div>
+        <div class="gallery-masonry" id="galleryMasonry"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ STUDY TIPS ══════════════ -->
+    <section class="section" id="tips">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Resources</p>
+            <h2 class="section-title">Study Tips</h2>
+          </div>
+        </div>
+        <div class="tips-grid" id="tipsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ BOOKMARKS ══════════════ -->
+    <section class="section section-muted" id="bookmarks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-label">Saved</p>
+            <h2 class="section-title">Your Bookmarks</h2>
+          </div>
+        </div>
+        <div class="posts-grid" id="bookmarksGrid"></div>
+        <div class="empty-state" id="bookmarksEmpty">
+          <div class="empty-icon">◈</div>
+          <p>No bookmarks yet. Tap ◈ on any post to save it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo"
+            >Campus<span style="color: var(--gold)">Connect</span></span
+          >
+          <p>A place for students to connect, learn, and grow together.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#feed">Feed</a>
+          <a href="#events">Events</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#tips">Study Tips</a>
+          <a href="#bookmarks">Saved</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built for students, by students. © 2025 CampusConnect.</p>
+      </div>
+    </footer>
+
+    <!-- ══════════════ CREATE MODAL ══════════════ -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Create a Post</h3>
+          <button class="modal-close" id="closeModal">✕</button>
+        </div>
+        <div class="form-group">
+          <label>Title</label>
+          <input
+            type="text"
+            id="postTitle"
+            placeholder="What's on your mind?"
+          />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="postCategory">
+            <option value="" disabled selected>Select a category</option>
+            <option value="Study Tips">Study Tips</option>
+            <option value="Student Life">Student Life</option>
+            <option value="Campus Events">Campus Events</option>
+            <option value="Opportunities">Opportunities</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="postAuthor" placeholder="Anonymous" />
+        </div>
+        <div class="form-group">
+          <label>Content</label>
+          <textarea
+            id="postContent"
+            rows="4"
+            placeholder="Share your thoughts, tips, or experience..."
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label
+            >Add a Photo
+            <span style="color: var(--text-3); font-weight: 400"
+              >(optional)</span
+            ></label
+          >
+          <div class="img-upload-area" id="imgUploadArea">
+            <input type="file" id="postImageInput" accept="image/*" />
+            <div class="img-upload-icon">📷</div>
+            <div class="img-upload-text">
+              Drop an image here or <span>browse</span>
+            </div>
+            <img class="img-preview" id="imgPreview" src="" alt="Preview" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-ghost" id="cancelModal">Cancel</button>
+          <button class="btn-primary" id="submitPost">Publish Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ LIGHTBOX ══════════════ -->
+    <div class="lightbox" id="lightbox">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ══════════════════════════════════════════════════════
+   JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+    <script>
+      // ── UNSPLASH IMAGE SETS ──────────────────────────────────────────────────────
+      // Using picsum.photos (Lorem Picsum) as fallback-safe image host
+      // and unsplash source API for themed images
+
+      const STRIP_PHOTOS = [
+        {
+          url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&q=75",
+          caption: "Students on campus",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=75",
+          caption: "Study session",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=75",
+          caption: "Campus grounds",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&q=75",
+          caption: "Lecture hall",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=400&q=75",
+          caption: "Library study",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=400&q=75",
+          caption: "Campus event",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&q=75",
+          caption: "Group work",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&q=75",
+          caption: "Study break",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&q=75",
+          caption: "Graduation",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1588072432836-e10032774350?w=400&q=75",
+          caption: "Outdoor study",
+        },
+      ];
+
+      const GALLERY_PHOTOS = [
+        {
+          url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80",
+          caption: "Main auditorium during orientation week",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80",
+          caption: "Students heading to lectures",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=600&q=80",
+          caption: "Evening library sessions",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80",
+          caption: "Campus grounds",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",
+          caption: "Study group in common area",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&q=80",
+          caption: "Annual tech fair",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80",
+          caption: "Collaborative learning",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80",
+          caption: "Graduation ceremony",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=80",
+          caption: "Students enjoying campus outdoors",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&q=80",
+          caption: "Between lectures",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80",
+          caption: "Classroom discussion",
+        },
+        {
+          url: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&q=80",
+          caption: "Sports day",
+        },
+      ];
+
+      // ── SEED DATA ──────────────────────────────────────────────────────────────
+
+      const SEED_POSTS = [
+        {
+          id: "p1",
+          title: "How I passed my finals using the Pomodoro technique",
+          category: "Study Tips",
+          author: "Abena K.",
+          date: "2 days ago",
+          content:
+            "I was failing 3 subjects mid-semester. A friend introduced me to 25-minute focused sessions with 5-minute breaks. By the end of the semester I had turned all three around. Here's exactly how I did it...",
+          likes: 24,
+          liked: false,
+          bookmarked: false,
+          img: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=600&q=75",
+          avatar:
+            "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=60&q=75",
+        },
+        {
+          id: "p2",
+          title: "The hidden spots on campus you need to find",
+          category: "Student Life",
+          author: "Kwame A.",
+          date: "3 days ago",
+          content:
+            "Most students crowd the main library. But there are three spots on this campus where you can study in complete peace. I've been using them for two semesters and nobody knows about them yet...",
+          likes: 41,
+          liked: false,
+          bookmarked: false,
+          img: "https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=75",
+          avatar:
+            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=60&q=75",
+        },
+        {
+          id: "p3",
+          title: "Internship at a Big4 firm — how I got mine in Level 200",
+          category: "Opportunities",
+          author: "Efua M.",
+          date: "5 days ago",
+          content:
+            "Everyone says you need to be in final year. That's not true. I cold-emailed 47 firms. Got 3 responses. One offer. Here's the exact email template I used and what made it work...",
+          likes: 88,
+          liked: false,
+          bookmarked: false,
+          img: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=600&q=75",
+          avatar:
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&q=75",
+        },
+        {
+          id: "p4",
+          title: "SRC Cultural Night — everything you need to know",
+          category: "Campus Events",
+          author: "Nana O.",
+          date: "1 day ago",
+          content:
+            "This Friday. Main hall. 7pm. Performances from 12 different cultural groups, free admission with student ID, and the food fair starts at 6pm. Do not miss the Adowa performance from the traditional group...",
+          likes: 56,
+          liked: false,
+          bookmarked: false,
+          img: "https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=600&q=75",
+          avatar:
+            "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&q=75",
+        },
+        {
+          id: "p5",
+          title: "My honest review of every study method I've tried",
+          category: "Study Tips",
+          author: "Kofi A.",
+          date: "1 week ago",
+          content:
+            "Feynman technique, spaced repetition, mind mapping, Cornell notes. I tested them all across 4 semesters. Some work. Some are overhyped. Here is the ranking from someone who actually used them...",
+          likes: 102,
+          liked: false,
+          bookmarked: false,
+          img: null,
+          avatar:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=75",
+        },
+        {
+          id: "p6",
+          title: "Surviving hostel life without losing your mind",
+          category: "Student Life",
+          author: "Ama D.",
+          date: "4 days ago",
+          content:
+            "Shared bathrooms. Noisy neighbours. Load shedding at exam time. Hostel life is a whole experience. After two years I have a system that actually works. From sleep scheduling to noise management...",
+          likes: 33,
+          liked: false,
+          bookmarked: false,
+          img: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=75",
+          avatar:
+            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&q=75",
+        },
+      ];
+
+      const EVENTS_DATA = [
+        {
+          title: "Entrepreneurship Summit 2025",
+          date: { day: "22", month: "Mar" },
+          time: "9:00 AM – 5:00 PM",
+          location: "Main Auditorium",
+          tag: "Business",
+          img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=75",
+        },
+        {
+          title: "Annual Tech & Innovation Fair",
+          date: { day: "28", month: "Mar" },
+          time: "10:00 AM – 6:00 PM",
+          location: "ICT Centre, Block B",
+          tag: "Technology",
+          img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=75",
+        },
+        {
+          title: "SRC Cultural Night",
+          date: { day: "14", month: "Apr" },
+          time: "6:00 PM – 11:00 PM",
+          location: "Campus Main Hall",
+          tag: "Culture",
+          img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=75",
+        },
+        {
+          title: "Graduate School Open Day",
+          date: { day: "03", month: "May" },
+          time: "11:00 AM – 4:00 PM",
+          location: "Faculty of Business",
+          tag: "Academic",
+          img: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=75",
+        },
+        {
+          title: "Inter-Hall Sports Gala",
+          date: { day: "10", month: "May" },
+          time: "8:00 AM – 6:00 PM",
+          location: "University Sports Complex",
+          tag: "Sports",
+          img: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=600&q=75",
+        },
+        {
+          title: "Finance & Banking Career Fair",
+          date: { day: "17", month: "May" },
+          time: "9:00 AM – 3:00 PM",
+          location: "Multipurpose Hall",
+          tag: "Careers",
+          img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=75",
+        },
+      ];
+
+      const TIPS_DATA = [
+        {
+          title: "Study in blocks, not marathons",
+          text: "The brain retains more in four focused 45-minute sessions than one four-hour grind. Build in 15-minute breaks and stick to them — they're not wasted time.",
+          img: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=75",
+        },
+        {
+          title: "Teach what you've learned",
+          text: "The Feynman method: after studying a topic, explain it out loud in simple language as if you're teaching someone. Gaps in your understanding become immediately obvious.",
+          img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&q=75",
+        },
+        {
+          title: "Sleep is part of studying",
+          text: "Memory consolidation happens during sleep. Pulling an all-nighter before an exam is scientifically counterproductive. 7–8 hours converts short-term notes into long-term recall.",
+          img: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=400&q=75",
+        },
+        {
+          title: "Past questions are the syllabus",
+          text: "Lecturers rarely stray far from patterns. Get the last 5 years of past questions for every course before you start studying. They are the clearest signal of what actually matters.",
+          img: "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=400&q=75",
+        },
+        {
+          title: "Start assignments the day they drop",
+          text: "Even 20 minutes on the first day. You are not trying to finish it — you are activating your brain on the topic so it works on it passively for the days that follow.",
+          img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=75",
+        },
+        {
+          title: "Your peer group is your GPA",
+          text: "Study with people who are at least as serious as you are. The conversations you have outside the lecture hall about the subject matter are often more valuable than the lectures themselves.",
+          img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=75",
+        },
+      ];
+
+      // ── STATE ──────────────────────────────────────────────────────────────────
+
+      let posts = JSON.parse(localStorage.getItem("cc_posts")) || SEED_POSTS;
+      let currentFilter = "all";
+      let lightboxIndex = 0;
+      let lightboxImages = [];
+
+      function savePosts() {
+        localStorage.setItem("cc_posts", JSON.stringify(posts));
+      }
+
+      // ── UTILS ──────────────────────────────────────────────────────────────────
+
+      function getCatClass(cat) {
+        const map = {
+          "Study Tips": "cat-study-tips",
+          "Student Life": "cat-student-life",
+          "Campus Events": "cat-campus-events",
+          Opportunities: "cat-opportunities",
+        };
+        return map[cat] || "cat-study-tips";
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function animateCount(el, target, duration = 1200) {
+        let start = 0,
+          step = target / 60;
+        const tick = () => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.round(start);
+          if (start < target) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      // ── PHOTO STRIP ──────────────────────────────────────────────────────────────
+
+      function renderPhotoStrip() {
+        const strip = document.getElementById("photoStrip");
+        strip.innerHTML = STRIP_PHOTOS.map(
+          (p, i) => `
+    <div class="strip-photo" data-idx="${i}">
+      <img src="${p.url}" alt="${p.caption}" loading="lazy"/>
+      <div class="strip-photo-overlay"></div>
+    </div>
+  `,
+        ).join("");
+
+        // Click → lightbox
+        lightboxImages = STRIP_PHOTOS;
+        strip.querySelectorAll(".strip-photo").forEach((el) => {
+          el.addEventListener("click", () =>
+            openLightbox(STRIP_PHOTOS, +el.dataset.idx),
+          );
+        });
+
+        // Drag-to-scroll
+        let isDown = false,
+          startX,
+          scrollLeft;
+        strip.addEventListener("mousedown", (e) => {
+          isDown = true;
+          strip.classList.add("dragging");
+          startX = e.pageX - strip.offsetLeft;
+          scrollLeft = strip.scrollLeft;
+        });
+        strip.addEventListener("mouseleave", () => {
+          isDown = false;
+          strip.classList.remove("dragging");
+        });
+        strip.addEventListener("mouseup", () => {
+          isDown = false;
+          strip.classList.remove("dragging");
+        });
+        strip.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - strip.offsetLeft;
+          strip.scrollLeft = scrollLeft - (x - startX) * 1.5;
+        });
+      }
+
+      // ── LIGHTBOX ──────────────────────────────────────────────────────────────────
+
+      function openLightbox(images, idx) {
+        lightboxImages = images;
+        lightboxIndex = idx;
+        updateLightbox();
+        document.getElementById("lightbox").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function updateLightbox() {
+        const img = lightboxImages[lightboxIndex];
+        const url = typeof img === "string" ? img : img.url;
+        const cap = typeof img === "string" ? "" : img.caption || "";
+        document.getElementById("lightboxImg").src = url;
+        document.getElementById("lightboxCaption").textContent = cap;
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document
+        .getElementById("lightboxClose")
+        .addEventListener("click", closeLightbox);
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("lightbox")) closeLightbox();
+      });
+      document.getElementById("lightboxPrev").addEventListener("click", () => {
+        lightboxIndex =
+          (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        updateLightbox();
+      });
+      document.getElementById("lightboxNext").addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+        updateLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("lightbox").classList.contains("open"))
+          return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+          lightboxIndex =
+            (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+          updateLightbox();
+        }
+        if (e.key === "ArrowRight") {
+          lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+          updateLightbox();
+        }
+      });
+
+      // ── GALLERY ──────────────────────────────────────────────────────────────────
+
+      function renderGallery() {
+        const el = document.getElementById("galleryMasonry");
+        el.innerHTML = GALLERY_PHOTOS.map(
+          (p, i) => `
+    <div class="gallery-item" data-idx="${i}">
+      <img src="${p.url}" alt="${p.caption}" loading="lazy"/>
+      <div class="gallery-item-overlay">
+        <span class="gallery-zoom-icon">⊕</span>
+      </div>
+    </div>
+  `,
+        ).join("");
+        el.querySelectorAll(".gallery-item").forEach((item) => {
+          item.addEventListener("click", () =>
+            openLightbox(GALLERY_PHOTOS, +item.dataset.idx),
+          );
+        });
+      }
+
+      // ── POSTS ──────────────────────────────────────────────────────────────────
+
+      function renderPosts() {
+        const grid = document.getElementById("postsGrid");
+        const empty = document.getElementById("emptyState");
+        const filtered =
+          currentFilter === "all"
+            ? posts
+            : posts.filter((p) => p.category === currentFilter);
+
+        document.getElementById("statPosts").textContent = posts.length;
+
+        if (!filtered.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = filtered.map((post) => buildPostCard(post)).join("");
+        attachPostEvents(grid);
+      }
+
+      function buildPostCard(post) {
+        const catClass = getCatClass(post.category);
+        const hasImg = !!post.img;
+        return `
+  <div class="post-card ${hasImg ? "has-image" : ""}" data-id="${post.id}">
+    ${hasImg ? `<img class="post-img" src="${post.img}" alt="${post.title}" loading="lazy"/>` : ``}
+    <div class="post-card-inner">
+      <div class="post-meta">
+        <span class="post-category ${catClass}">${post.category}</span>
+        <span class="post-date">${post.date}</span>
+      </div>
+      <h3 class="post-title">${post.title}</h3>
+      <p class="post-excerpt">${post.content}</p>
+      <div class="post-footer">
+        <div class="post-author">
+          <img class="author-avatar" src="${post.avatar || "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=60&q=75"}" alt="${post.author}" loading="lazy"/>
+          <span class="author-name">${post.author}</span>
+        </div>
+        <div class="post-actions">
+          <button class="action-btn like-btn ${post.liked ? "liked" : ""}" data-id="${post.id}">
+            ${post.liked ? "♥" : "♡"} ${post.likes}
+          </button>
+          <button class="action-btn bookmark-btn ${post.bookmarked ? "bookmarked" : ""}" data-id="${post.id}">
+            ${post.bookmarked ? "◈" : "◇"}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+      }
+
+      function attachPostEvents(container) {
+        container.querySelectorAll(".like-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            const post = posts.find((p) => p.id === id);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            savePosts();
+            renderPosts();
+            renderBookmarks();
+          });
+        });
+        container.querySelectorAll(".bookmark-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            const post = posts.find((p) => p.id === id);
+            if (!post) return;
+            post.bookmarked = !post.bookmarked;
+            savePosts();
+            renderPosts();
+            renderBookmarks();
+            showToast(
+              post.bookmarked
+                ? "Saved to bookmarks ◈"
+                : "Removed from bookmarks",
+            );
+          });
+        });
+        // Click card to open lightbox if it has an image
+        container
+          .querySelectorAll(".post-card.has-image .post-img")
+          .forEach((img) => {
+            img.addEventListener("click", () => {
+              const postId = img.closest(".post-card").dataset.id;
+              const post = posts.find((p) => p.id === postId);
+              if (post?.img)
+                openLightbox([{ url: post.img, caption: post.title }], 0);
+            });
+          });
+      }
+
+      // ── BOOKMARKS ──────────────────────────────────────────────────────────────
+
+      function renderBookmarks() {
+        const grid = document.getElementById("bookmarksGrid");
+        const empty = document.getElementById("bookmarksEmpty");
+        const saved = posts.filter((p) => p.bookmarked);
+        if (!saved.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+        grid.innerHTML = saved.map((post) => buildPostCard(post)).join("");
+        attachPostEvents(grid);
+      }
+
+      // ── EVENTS ──────────────────────────────────────────────────────────────────
+
+      function renderEvents() {
+        document.getElementById("eventsGrid").innerHTML = EVENTS_DATA.map(
+          (ev) => `
+    <div class="event-card">
+      <div class="event-img-wrap">
+        <img class="event-img" src="${ev.img}" alt="${ev.title}" loading="lazy"/>
+        <div class="event-img-overlay"></div>
+        <div class="event-date-badge">
+          <div class="event-date-day">${ev.date.day}</div>
+          <div class="event-date-month">${ev.date.month}</div>
+        </div>
+        <div class="event-tag">${ev.tag}</div>
+      </div>
+      <div class="event-body">
+        <h3 class="event-title">${ev.title}</h3>
+        <div class="event-meta">
+          <span class="event-meta-item">🕐 ${ev.time}</span>
+          <span class="event-meta-item">📍 ${ev.location}</span>
+        </div>
+      </div>
+    </div>
+  `,
+        ).join("");
+      }
+
+      // ── STUDY TIPS ──────────────────────────────────────────────────────────────
+
+      function renderTips() {
+        document.getElementById("tipsGrid").innerHTML = TIPS_DATA.map(
+          (tip, i) => `
+    <div class="tip-card">
+      <img class="tip-img" src="${tip.img}" alt="${tip.title}" loading="lazy"/>
+      <div class="tip-body">
+        <div class="tip-number">0${i + 1}</div>
+        <h4 class="tip-title">${tip.title}</h4>
+        <p class="tip-text">${tip.text}</p>
+      </div>
+    </div>
+  `,
+        ).join("");
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("visible");
+            });
+          },
+          { threshold: 0.15 },
+        );
+        document
+          .querySelectorAll(".tip-card")
+          .forEach((c) => observer.observe(c));
+      }
+
+      // ── FILTERS ──────────────────────────────────────────────────────────────────
+
+      document.getElementById("filters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPosts();
+      });
+
+      // ── MODAL ──────────────────────────────────────────────────────────────────
+
+      let pendingImageData = null;
+
+      function openModal() {
+        document.getElementById("modalOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+        document.getElementById("postTitle").value = "";
+        document.getElementById("postCategory").value = "";
+        document.getElementById("postAuthor").value = "";
+        document.getElementById("postContent").value = "";
+        document.getElementById("imgPreview").style.display = "none";
+        document.getElementById("postImageInput").value = "";
+        pendingImageData = null;
+      }
+
+      [
+        "openCreateModal",
+        "openCreateModal2",
+        "heroCreateBtn",
+        "openCreateModalMobile",
+        "emptyCreateBtn",
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openModal);
+      });
+      document
+        .getElementById("closeModal")
+        .addEventListener("click", closeModal);
+      document
+        .getElementById("cancelModal")
+        .addEventListener("click", closeModal);
+      document.getElementById("modalOverlay").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("modalOverlay")) closeModal();
+      });
+
+      // Image preview
+      document
+        .getElementById("postImageInput")
+        .addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            pendingImageData = ev.target.result;
+            const preview = document.getElementById("imgPreview");
+            preview.src = pendingImageData;
+            preview.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        });
+
+      // Submit post
+      document.getElementById("submitPost").addEventListener("click", () => {
+        const title = document.getElementById("postTitle").value.trim();
+        const category = document.getElementById("postCategory").value;
+        const author =
+          document.getElementById("postAuthor").value.trim() || "Anonymous";
+        const content = document.getElementById("postContent").value.trim();
+
+        if (!title) {
+          showToast("Please add a title");
+          return;
+        }
+        if (!category) {
+          showToast("Please select a category");
+          return;
+        }
+        if (!content) {
+          showToast("Please write some content");
+          return;
+        }
+
+        const newPost = {
+          id: "p" + Date.now(),
+          title,
+          category,
+          author,
+          content,
+          date: "Just now",
+          likes: 0,
+          liked: false,
+          bookmarked: false,
+          img: pendingImageData || null,
+          avatar:
+            "https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=60&q=75",
+        };
+        posts.unshift(newPost);
+        savePosts();
+        renderPosts();
+        closeModal();
+        showToast("Post published! ✓");
+        animateCount(document.getElementById("statPosts"), posts.length, 600);
+        document.getElementById("feed").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // ── NAVBAR ──────────────────────────────────────────────────────────────────
+
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 40);
+      });
+
+      // Hamburger
+      document.getElementById("hamburger").addEventListener("click", () => {
+        const ham = document.getElementById("hamburger");
+        const menu = document.getElementById("mobileMenu");
+        ham.classList.toggle("open");
+        menu.classList.toggle("open");
+      });
+
+      // Close mobile menu on link click
+      document
+        .getElementById("mobileMenu")
+        .querySelectorAll("a,button")
+        .forEach((el) => {
+          el.addEventListener("click", () => {
+            document.getElementById("hamburger").classList.remove("open");
+            document.getElementById("mobileMenu").classList.remove("open");
+          });
+        });
+
+      // ── INIT ──────────────────────────────────────────────────────────────────
+
+      function init() {
+        renderPhotoStrip();
+        renderPosts();
+        renderEvents();
+        renderGallery();
+        renderTips();
+        renderBookmarks();
+        // Animate stat counter on load
+        const statEl = document.getElementById("statPosts");
+        setTimeout(() => animateCount(statEl, posts.length), 800);
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
